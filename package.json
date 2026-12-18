@@ -1,0 +1,59 @@
+{
+  "name": "@zumpo/sdk",
+  "version": "0.4.0",
+  "type": "module",
+  "description": "Official Node.js and TypeScript SDK for the Zumpo social publishing API",
+  "license": "MIT",
+  "homepage": "https://docs.zumpo.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zumpo/zumpo-sdk-ts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zumpo/zumpo-sdk-ts/issues"
+  },
+  "keywords": [
+    "zumpo",
+    "social media",
+    "api",
+    "sdk",
+    "scheduling",
+    "publishing"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node -e \"require('node:fs').writeFileSync('dist/cjs/package.json', JSON.stringify({ type: 'commonjs' }) + '\\n')\"",
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "typescript": "5.9.3",
+    "vitest": "2.1.9"
+  }
+}
