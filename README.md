@@ -141,6 +141,10 @@ The generic `T` in `request<T>(...)` describes only the response promise. The re
 
 Multipart and raw-binary operations keep an `unknown` entry in `OperationRequestBodies` and are excluded from generic JSON `request` calls. Dynamic callers that bypass the type boundary receive a `TypeError` before `fetch`.
 
+When choosing a posting hour, check the [Instagram follower activity limits](https://docs.zumpo.io/reference/getInstagramOnlineFollowers) before interpreting gaps in the data. To compare acquisition channels over time, use [buyer cohorts](https://docs.zumpo.io/reference/getLtvCohorts) grouped by first purchase month.
+
+For a connected Reddit account, [read the feed](https://docs.zumpo.io/reference/getRedditFeed) and keep the pagination cursor. For WhatsApp, [list phone numbers](https://docs.zumpo.io/reference/getWhatsAppPhoneNumbers) by profile and status before choosing a sender. When you [cancel a scheduled email](https://docs.zumpo.io/reference/cancelScheduledEmail), handle HTTP 409 separately. The message may already be sending.
+
 ## Pagination
 
 `paginate` follows the cursor automatically and yields rows one at a time. Its operation id is the generated `PaginatedOperationId` subset: only bodyless `GET` operations that expose a `cursor` query parameter are callable. Mutations and single-resource GETs are rejected by TypeScript; dynamic bypass attempts receive a `TypeError` before `fetch`.
